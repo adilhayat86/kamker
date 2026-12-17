@@ -37,6 +37,7 @@ import {
   getPublicCategoryLookup,
 } from "@/lib/public-directory-lookups";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { defaultOgImage } from "@/lib/seo";
 
 export const revalidate = 120;
 
@@ -270,6 +271,7 @@ export async function generateMetadata({ params, searchParams }: CategoryDetailP
       description,
       url: canonicalPath,
       type: "website",
+      images: [defaultOgImage],
     },
     robots: hasFilters
       ? { index: false, follow: true }

@@ -3,8 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = {
   alternates: { canonical: "/terms" },
-  title: "Terms | Kamker",
-  description: "Kamker marketplace terms for workers, companies, and customers.",
+  title: "Terms of Service | Kamker",
+  description: "Kamker marketplace terms for workers, companies and customers: accounts, profiles, requirements, paid packages and responsibilities when hiring.",
 };
 
 export default function TermsPage() {

@@ -7,8 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = {
   alternates: { canonical: "/register" },
-  title: "Register | Kamker",
-  description: "Register as a professional, company, or customer on Kamker.",
+  title: "Register Free on Kamker | Workers and Companies",
+  description: "Create a free Kamker account as a worker, company or customer. Workers can list their services by city so customers can find and contact them.",
 };
 
 type RegisterPageProps = {

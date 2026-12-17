@@ -21,6 +21,8 @@ export const metadata = {
   title: "Register Company | Kamker",
   description:
     "Register a company account to add multiple company-managed professionals on Kamker.",
+  // Signed-out visitors are redirected to /login, so search engines only see an empty page.
+  robots: { index: false, follow: true },
 };
 
 const statusMessages = {

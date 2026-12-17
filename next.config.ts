@@ -44,6 +44,15 @@ const sharedConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // www.kamker.com served a full duplicate of the site; send it to the main domain.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.kamker.com" }],
+        destination: "https://kamker.com/:path*",
+        permanent: true,
+      },
+      // Browsers and crawlers request /favicon.ico, which did not exist (404).
+      { source: "/favicon.ico", destination: "/app-icon-192.png", permanent: true },
       { source: "/add-provider", destination: "/register/professional", permanent: true },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/terms-of-service", destination: "/terms", permanent: true },

@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact Us | Kamker",
-  description: "Contact Kamker for worker, company, and marketplace support.",
+  description: "Contact Kamker support for help with worker profiles, company packages, requirements, privacy or account removal, and reporting profile problems.",
 };
 
 const supportEmail = process.env.NEXT_PUBLIC_KAMKER_SUPPORT_EMAIL?.trim() || "adilhayatkamker@gmail.com";

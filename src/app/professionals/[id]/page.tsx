@@ -18,6 +18,7 @@ import {
 } from "@/lib/local-demo-store";
 import { getSessionProfessional } from "@/lib/auth";
 import { buildProfileSlug, extractIdFromSlug } from "@/lib/slug";
+import { clampText, defaultOgImage } from "@/lib/seo";
 
 type ProfessionalProfilePageProps = {
   params: Promise<{
@@ -89,12 +90,14 @@ export async function generateMetadata({ params }: ProfessionalProfilePageProps)
     : canUseDemoProfiles
       ? recentProfessionals.find((item) => item.id === id)
       : null;
-  const name = dbProfessional?.full_name ?? demoProfessional?.name;
+  const rawName = dbProfessional?.full_name ?? demoProfessional?.name;
+  // Names are user-entered and some contain long text, so keep titles readable in search results.
+  const name = rawName ? clampText(rawName, 32) : undefined;
   const role = dbProfessional?.categories?.name ?? demoProfessional?.role ?? "Professional";
   const city = dbProfessional?.cities?.name ?? demoProfessional?.city ?? "Pakistan";
   const title = name ? `${name} | ${role} in ${city} | Kamker` : "Professional Profile | Kamker";
   const description = name
-    ? `View ${name}'s ${role} profile in ${city} on Kamker. Review service details and availability, then contact the worker using the details provided.`
+    ? clampText(`${name}, ${role} in ${city}. See services, experience and availability on Kamker, then contact them directly.`, 158)
     : "Browse worker profiles by profession and city on Kamker.";
   const canonicalPath = dbProfessional
     ? `/professionals/${buildProfileSlug(dbProfessional.full_name, dbProfessional.id)}`
@@ -112,13 +115,13 @@ export async function generateMetadata({ params }: ProfessionalProfilePageProps)
       description,
       url: canonicalPath,
       type: "profile",
-      images: image ? [{ url: image }] : undefined,
+      images: image ? [{ url: image }] : [defaultOgImage],
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: image ? [image] : [defaultOgImage.url],
     },
   };
 }

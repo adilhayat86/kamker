@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageNavigation } from "@/components/page-navigation";
 import { WorkerRegistrationCta } from "@/components/worker-registration-cta";
 import { workerGuides } from "@/lib/worker-guides";
+import { defaultOgImage } from "@/lib/seo";
 
 const title = "Worker Registration and Profile Guides | Kamker";
 const description = "Practical guides for workers in Pakistan: register free on Kamker, complete your profile and understand how customers can contact you.";
@@ -11,7 +12,7 @@ const description = "Practical guides for workers in Pakistan: register free on 
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/worker-guides" },
-  openGraph: { title, description, url: "/worker-guides", type: "website" },
+  openGraph: { title, description, url: "/worker-guides", type: "website", images: [defaultOgImage] },
   twitter: { card: "summary", title, description },
 };
 

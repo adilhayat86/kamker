@@ -82,11 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/professionals",
     "/register",
     "/register/professional",
-    "/register/company",
-    "/send-requirement",
+    // /register/company and /send-requirement need a signed-in account and redirect
+    // visitors to /login, so they are left out of the sitemap and marked noindex.
     "/contact",
     "/privacy",
     "/terms",
+    "/account-deletion",
   ];
   const categoryRoutes = [...parentCategories, ...categories].map(
     (category) => `/categories/${categorySlug(category.name)}`,

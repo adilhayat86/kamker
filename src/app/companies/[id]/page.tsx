@@ -34,6 +34,7 @@ import {
 } from "@/lib/local-demo-store";
 import { whatsappHref as buildWhatsappHref } from "@/lib/phone";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { clampText, defaultOgImage } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -201,9 +202,11 @@ export async function generateMetadata({ params }: CompanyProfilePageProps) {
     };
   }
 
-  const description =
+  const description = clampText(
     company.description ??
-    `${company.company_name} company profile on Kamker. Browse company-managed staff profiles in ${company.city}.`;
+      `${company.company_name} company profile on Kamker. Browse company-managed staff profiles in ${company.city}.`,
+    158,
+  );
   const canonicalPath = `/companies/${company.id}`;
 
   return {
@@ -217,7 +220,7 @@ export async function generateMetadata({ params }: CompanyProfilePageProps) {
       description,
       url: canonicalPath,
       type: "profile",
-      images: company.logo_url ? [{ url: company.logo_url }] : undefined,
+      images: company.logo_url ? [{ url: company.logo_url }] : [defaultOgImage],
     },
   };
 }

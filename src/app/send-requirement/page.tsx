@@ -29,6 +29,8 @@ export const metadata = {
   alternates: { canonical: "/send-requirement" },
   title: "Send Requirement | Kamker",
   description: "Submit a paid Kamker requirement broadcast to matching professionals.",
+  // Signed-out visitors are redirected to /login, so search engines only see an empty page.
+  robots: { index: false, follow: true },
 };
 
 const statusMessages = {

@@ -20,6 +20,7 @@ import {
 import { whatsappHref as buildWhatsappHref } from "@/lib/phone";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { buildProfileSlug, extractIdFromSlug } from "@/lib/slug";
+import { defaultOgImage } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -130,7 +131,7 @@ export async function generateMetadata({ params }: CompanyListingDetailPageProps
       description,
       url: canonicalPath,
       type: "profile",
-      images: listing.profile_photo_url ? [{ url: listing.profile_photo_url }] : undefined,
+      images: listing.profile_photo_url ? [{ url: listing.profile_photo_url }] : [defaultOgImage],
     },
   };
 }

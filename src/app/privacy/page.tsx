@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy Policy | Kamker",
-  description: "How Kamker handles basic marketplace registration and contact data.",
+  description: "How Kamker collects, uses and shows registration, profile and contact data, how cookies and measurement work, and how to request data removal.",
 };
 
 export default function PrivacyPage() {

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageNavigation } from "@/components/page-navigation";
 import { WorkerRegistrationCta } from "@/components/worker-registration-cta";
 import { workerGuides } from "@/lib/worker-guides";
+import { defaultOgImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title, description: guide.description,
     alternates: { canonical: url },
-    openGraph: { title, description: guide.description, url, type: "article" },
+    openGraph: { title, description: guide.description, url, type: "article", images: [defaultOgImage] },
     twitter: { card: "summary", title, description: guide.description },
   };
 }

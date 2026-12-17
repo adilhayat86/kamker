@@ -103,8 +103,8 @@ export async function generateMetadata({
   );
 
   return {
-    title: "Professionals | Kamker",
-    description: "Browse verified Kamker professional profiles.",
+    title: "Find Local Workers in Pakistan | Kamker",
+    description: "Browse Kamker worker profiles by category and city. Compare experience, rates and availability, then contact workers directly.",
     alternates: {
       canonical: "/professionals",
     },
