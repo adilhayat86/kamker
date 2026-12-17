@@ -17,7 +17,7 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 export const metadata = {
   alternates: { canonical: "/categories" },
   title: "Worker Categories in Pakistan | Kamker",
-  description: "Browse all Kamker worker categories, from nurses, maids and drivers to tutors, cooks and electricians, and find local workers by city across Pakistan.",
+  description: "Browse all Kamker worker categories, from maids, drivers and tutors to cooks, electricians and mechanics, and find local workers by city across Pakistan.",
 };
 
 export const revalidate = 120;
