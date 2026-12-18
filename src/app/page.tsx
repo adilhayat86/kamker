@@ -102,6 +102,7 @@ const homepageJsonLd = {
         "https://www.facebook.com/profile.php?id=100064336411232",
         "https://www.instagram.com/kamker24x7/",
         "https://www.youtube.com/@kamkerpk",
+        "https://www.tiktok.com/@kamker0",
       ],
       email: "adilhayatkamker@gmail.com",
       contactPoint: {
