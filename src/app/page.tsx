@@ -98,6 +98,11 @@ const homepageJsonLd = {
       description:
         "Kamker helps customers find part time workers and professionals by category and city across Pakistan.",
       areaServed: { "@type": "Country", name: "Pakistan" },
+      sameAs: [
+        "https://www.facebook.com/profile.php?id=100064336411232",
+        "https://www.instagram.com/kamker24x7/",
+        "https://www.youtube.com/@kamkerpk",
+      ],
       email: "adilhayatkamker@gmail.com",
       contactPoint: {
         "@type": "ContactPoint",
