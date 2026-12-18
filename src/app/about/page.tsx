@@ -66,6 +66,12 @@ export default function AboutPage() {
             who want a clear profile online. It is a directory and requirement
             marketplace, not a job board.
           </p>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+            Kamker is spelled K-A-M-K-E-R. To reach us directly, search for{" "}
+            <strong className="font-semibold text-foreground">kamker.com</strong> or type
+            kamker.com in your browser. Kamker is not connected to other apps or
+            businesses with similar names.
+          </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button asChild className="h-12">
               <Link href="/categories">Browse Categories</Link>

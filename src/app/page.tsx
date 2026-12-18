@@ -90,16 +90,32 @@ const homepageJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://kamker.com/#organization",
       name: "Kamker",
+      alternateName: ["Kamker.com", "Kamker Pakistan"],
       url: "https://kamker.com",
       logo: "https://kamker.com/kamker-logo-old-wordmark.png",
       description:
         "Kamker helps customers find part time workers and professionals by category and city across Pakistan.",
+      areaServed: { "@type": "Country", name: "Pakistan" },
+      email: "adilhayatkamker@gmail.com",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "adilhayatkamker@gmail.com",
+        url: "https://kamker.com/contact",
+        areaServed: "PK",
+        availableLanguage: ["English", "Urdu"],
+      },
     },
     {
       "@type": "WebSite",
+      "@id": "https://kamker.com/#website",
       name: "Kamker",
+      alternateName: ["Kamker.com", "Kamker Pakistan"],
       url: "https://kamker.com",
+      inLanguage: "en-PK",
+      publisher: { "@id": "https://kamker.com/#organization" },
       description:
         "Find nurses, maids, drivers, tutors, cooks, guards, and other part time workers by city in Pakistan.",
       potentialAction: {
@@ -247,8 +263,8 @@ export default async function HomePage() {
         </div>
         <div className="mx-auto grid min-h-[164px] max-w-7xl content-center px-4 py-4 sm:min-h-[380px] sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <Badge variant="secondary" className="mb-2 gap-1.5"><Sparkles className="size-3.5" aria-hidden="true" />Pakistan service marketplace</Badge>
-            <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-normal sm:text-5xl lg:text-6xl">Find part time workers</h1>
+            <Badge variant="secondary" className="mb-2 gap-1.5"><Sparkles className="size-3.5" aria-hidden="true" />Kamker · kamker.com</Badge>
+            <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-normal sm:text-5xl lg:text-6xl">Find part time workers on Kamker</h1>
             <p className="mt-2 max-w-xl text-sm leading-5 text-muted-foreground sm:mt-4 sm:text-lg sm:leading-7">Coming from a newspaper ad? Search by service and city, choose a category, or contact matching workers.</p>
             <div className="mt-4 grid gap-2 sm:flex sm:max-w-xl">
               {isLoggedIn ? (
