@@ -1,5 +1,6 @@
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { whatsappDigits } from "@/lib/phone";
+import { toTemplateParameterText } from "@/lib/whatsapp-text";
 
 type SendWhatsappTextInput = {
   to: string;
@@ -202,10 +203,9 @@ export async function sendWhatsappTemplate({
   const config = whatsappConfig();
   const recipientPhone = cleanPhoneNumber(to);
   const cleanBody = body.trim();
-  const templateParameters =
-    parameters?.map((parameter) => parameter.trim()).filter(Boolean) ?? [
-      cleanBody,
-    ];
+  const templateParameters = (parameters ?? [cleanBody])
+    .map(toTemplateParameterText)
+    .filter(Boolean);
 
   if (
     !recipientPhone ||

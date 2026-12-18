@@ -41,6 +41,8 @@ const statusMessages = {
   "banned-worker":
     "Your profile has been banned. Posting is disabled. Contact Kamker support.",
   error: "Could not save requirement. Please try again.",
+  "job-seeker":
+    "It looks like you are looking for work. This form is only for people who want to hire someone. To get job offers, create a free worker profile instead. If you are hiring, tick the box below and send again.",
 } as const;
 
 type RequirementDraft = {
@@ -244,6 +246,24 @@ export default async function SendRequirementPage({
           </p>
         </div>
 
+        <Card className="mt-5 border-amber-200 bg-amber-50 text-amber-950 shadow-sm">
+          <CardContent className="flex flex-col gap-3 p-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-semibold">Looking for work?</p>
+              <p className="mt-1 leading-6">
+                This form is for people who want to hire. To get job offers,
+                create a free worker profile.
+              </p>
+              <p className="mt-1 leading-7" dir="rtl" lang="ur">
+                کام کی تلاش ہے؟ یہ فارم کام دینے والوں کے لیے ہے۔ مفت ورکر پروفائل بنائیں۔
+              </p>
+            </div>
+            <Button asChild className="h-11 shrink-0">
+              <Link href="/register/professional">Create worker profile</Link>
+            </Button>
+          </CardContent>
+        </Card>
+
         {hasBroadcastContext ? (
           <Card className="mt-5 border-primary/20 bg-sky-50 text-foreground shadow-sm">
             <CardContent className="p-5">
@@ -365,6 +385,18 @@ export default async function SendRequirementPage({
                   helperText="This message is sent through WhatsApp, so keep it clear and direct."
                   error={detailsError}
                 />
+                {status === "job-seeker" ? (
+                  <label className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-950">
+                    <input
+                      type="checkbox"
+                      name="confirmHiring"
+                      value="yes"
+                      required
+                      className="mt-1 size-4"
+                    />
+                    <span>I want to hire someone. I am not looking for work.</span>
+                  </label>
+                ) : null}
               </div>
 
               <div className="grid gap-4 border-t pt-5 sm:grid-cols-2">

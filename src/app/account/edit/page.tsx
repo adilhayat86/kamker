@@ -19,8 +19,8 @@ import {
   WORKER_AGE_MAX,
   WORKER_AGE_MIN,
   WORKER_HOURLY_RATE_HELPER_TEXT,
-  WORKER_HOURLY_RATE_MAX,
-  WORKER_HOURLY_RATE_MIN,
+  WORKER_RATE_ERROR_TEXT,
+  WORKER_RATE_UNIT_OPTIONS,
 } from "@/lib/worker-profile-limits";
 import {
   workerDayAvailabilityOptions,
@@ -39,9 +39,7 @@ const genderOptions = ["Female", "Male"];
 
 const statusMessages = {
   missing:
-    `Please fill name, phone, city, profession, gender, age, work time, work days, and hourly rate. Age must be ${WORKER_AGE_MIN}-${WORKER_AGE_MAX}. Hourly rate must be Rs ${WORKER_HOURLY_RATE_MIN}-${WORKER_HOURLY_RATE_MAX.toLocaleString(
-      "en-PK"
-    )}.`,
+    `Please fill name, phone, city, profession, gender, age, work time, work days, and your rate. Age must be ${WORKER_AGE_MIN}-${WORKER_AGE_MAX}. ${WORKER_RATE_ERROR_TEXT}`,
   "not-configured": "Supabase is not configured yet.",
   "invalid-photo": "Upload a jpg, png, or webp image under 8MB.",
   "photo-error": "Could not upload profile photo. Please try again.",
@@ -224,9 +222,7 @@ export default async function EditAccountPage({
       age: `Enter an age between ${WORKER_AGE_MIN} and ${WORKER_AGE_MAX}.`,
       availabilityTime: "Choose work time.",
       availabilityDays: "Choose work days.",
-      rate: `Enter an hourly rate between Rs ${WORKER_HOURLY_RATE_MIN} and Rs ${WORKER_HOURLY_RATE_MAX.toLocaleString(
-        "en-PK"
-      )}.`,
+      rate: WORKER_RATE_ERROR_TEXT,
       yearsExperience: "Years of experience must be 0 or more.",
       tagline: statusMessages["tagline-invalid"],
     };
@@ -469,16 +465,21 @@ export default async function EditAccountPage({
                   disabled={isDemo}
                 />
                 <TextInput
-                  label="Hourly Rate"
+                  label="Your rate (Rs)"
                   name="rate"
-                  type="number"
                   value={expectedRate}
                   placeholder="500"
                   error={errorFor("rate")}
                   inputMode="numeric"
-                  min={WORKER_HOURLY_RATE_MIN}
-                  max={WORKER_HOURLY_RATE_MAX}
                   helperText={WORKER_HOURLY_RATE_HELPER_TEXT}
+                  disabled={isDemo}
+                />
+                <SelectInput
+                  label="Rate is"
+                  name="rateUnit"
+                  value="hour"
+                  options={WORKER_RATE_UNIT_OPTIONS}
+                  required
                   disabled={isDemo}
                 />
                 <TextInput

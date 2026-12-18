@@ -1,6 +1,7 @@
 import { privateProofUrl } from "@/lib/private-proofs";
 import { requireRequirementAccess } from "@/lib/ownership";
 import Link from "next/link";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 import { redirect } from "next/navigation";
 import {
   AlertTriangle,
@@ -57,6 +58,7 @@ type RequirementPaymentPageProps = {
       | "upload-error"
       | "proof-save-error"
       | "receipt-uploaded"
+      | "already-pending"
       | "verified"
       | "verification-needs-review"
       | "missing-proof"
@@ -114,6 +116,7 @@ const statusMessages = {
   "upload-error": "Could not upload the receipt image. Please try again.",
   "proof-save-error": "Receipt uploaded, but AI proof review could not be saved. Kamker admin should review manually.",
   "receipt-uploaded": "Receipt uploaded. Click Verify Receipt to check it before sending messages.",
+  "already-pending": "This receipt is already with Kamker admin for review. Please wait; there is no need to verify it again.",
   verified: "Receipt verified. You can now send the broadcast.",
   "verification-needs-review": "Receipt needs admin review. Your requirement will be sent within 3 hours after admin approval.",
   "missing-proof": "Upload a receipt before verifying payment.",
@@ -572,10 +575,13 @@ export default async function RequirementPaymentPage({
                       ) : null}
                       <form action={verifyRequirementReceipt} className="mt-3">
                         <input type="hidden" name="requirementId" value={id} />
-                        <Button className="h-12 w-full">
+                        <PendingSubmitButton
+                          className="h-12 w-full"
+                          pendingLabel="Checking receipt..."
+                        >
                           <ShieldCheck className="size-4" aria-hidden="true" />
                           Verify Receipt
-                        </Button>
+                        </PendingSubmitButton>
                       </form>
                     </div>
                   </div>

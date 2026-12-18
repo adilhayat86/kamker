@@ -23,7 +23,7 @@ import {
 } from "@/lib/worker-availability";
 import {
   parseWorkerAge,
-  parseWorkerHourlyRate,
+  parseWorkerRate,
 } from "@/lib/worker-profile-limits";
 
 function field(formData: FormData, key: string) {
@@ -77,7 +77,10 @@ export async function updateProfessionalProfile(formData: FormData) {
   const availabilityDays = field(formData, "availabilityDays");
   const yearsExperience = numericField(formData, "yearsExperience");
   const experience = field(formData, "experience");
-  const expectedRate = parseWorkerHourlyRate(field(formData, "rate"));
+  const expectedRate = parseWorkerRate(
+    field(formData, "rate"),
+    field(formData, "rateUnit") || "hour",
+  );
   const tagline = field(formData, "tagline");
   const shortBio = field(formData, "bio");
   const cnic = field(formData, "cnic");

@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DismissibleNotice } from "@/components/dismissible-notice";
 import { PageNavigation } from "@/components/page-navigation";
+import { PendingSubmitButton } from "@/components/pending-submit-button";
 import { manualPaymentConfig } from "@/lib/payment-config";
 import { workerPostingBlockedStatus } from "@/lib/worker-status";
 
@@ -47,6 +48,7 @@ const statusMessages = {
   "activation-error": "Payment proof was reviewed, but featured activation failed. Kamker admin should review it.",
   auto_approved: "Payment proof approved. Your profile is now featured.",
   needs_review: "Payment proof uploaded. Kamker admin will review it before activation.",
+  "already-pending": "Your payment proof is already with Kamker admin. Please wait for the review; there is no need to upload it again.",
   "pending-profile": "Your profile is waiting for admin approval. You can edit your profile, but featured posting is disabled until approval.",
   "banned-profile": "Your profile has been banned. Featured posting is disabled. Contact Kamker support.",
 } as const;
@@ -232,10 +234,14 @@ export default async function FeaturedProfilePage({
                             Upload the actual receipt screenshot after paying exactly {featuredPackage.price}. JPG, PNG, or WebP. Maximum 8MB.
                           </span>
                         </label>
-                        <Button className="h-12" disabled={Boolean(blockedWorkerStatus)}>
+                        <PendingSubmitButton
+                          className="h-12"
+                          disabled={Boolean(blockedWorkerStatus)}
+                          pendingLabel="Uploading proof..."
+                        >
                           <UploadCloud className="size-4" aria-hidden="true" />
                           {blockedWorkerStatus ? "Featured Disabled" : `Upload Proof for ${featuredPackage.price}`}
-                        </Button>
+                        </PendingSubmitButton>
                       </form>
                     </CardContent>
                   </Card>

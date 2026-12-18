@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 
 import { getSessionProfessional } from "@/lib/auth";
 import { canAutoApproveProof, reviewProofWithAi } from "@/lib/ai-proof-review";
+import { hasPendingProofReview } from "@/lib/proof-reviews";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { sendAdminWhatsappAlert } from "@/lib/whatsapp";
 import { workerPostingBlockedStatus } from "@/lib/worker-status";
@@ -84,6 +85,10 @@ export async function submitFeaturedProfileProof(formData: FormData) {
 
   if (blockedStatus === "banned") {
     redirect("/account/featured?status=banned-profile");
+  }
+
+  if (await hasPendingProofReview("featured_profile", professional.id)) {
+    redirect("/account/featured?status=already-pending");
   }
 
   const selectedPackage = featuredPackages[packageKey];

@@ -18,8 +18,8 @@ import {
   WORKER_AGE_MAX,
   WORKER_AGE_MIN,
   WORKER_HOURLY_RATE_HELPER_TEXT,
-  WORKER_HOURLY_RATE_MAX,
-  WORKER_HOURLY_RATE_MIN,
+  WORKER_RATE_ERROR_TEXT,
+  WORKER_RATE_UNIT_OPTIONS,
 } from "@/lib/worker-profile-limits";
 import {
   workerDayAvailabilityOptions,
@@ -56,6 +56,7 @@ type ProfessionalDraft = {
   availabilityTime: string;
   availabilityDays: string;
   rate: string;
+  rateUnit?: string;
   errors: string;
 };
 
@@ -102,9 +103,7 @@ export default async function ProfessionalRegisterPage({
       age: `Enter an age between ${WORKER_AGE_MIN} and ${WORKER_AGE_MAX}.`,
       availabilityTime: "Choose work time.",
       availabilityDays: "Choose work days.",
-      rate: `Enter an hourly rate between Rs ${WORKER_HOURLY_RATE_MIN} and Rs ${WORKER_HOURLY_RATE_MAX.toLocaleString(
-        "en-PK"
-      )}.`,
+      rate: WORKER_RATE_ERROR_TEXT,
       password: "Password is required. Re-enter it after this error.",
     };
 
@@ -261,17 +260,21 @@ export default async function ProfessionalRegisterPage({
                   required
                 />
                 <FormField
-                  label="Hourly Rate"
+                  label="Your rate (Rs)"
                   name="rate"
-                  type="number"
-                  placeholder="Amount in rupees"
+                  placeholder="Amount in rupees, e.g. 500"
                   defaultValue={draft.rate}
                   error={errorFor("rate")}
                   inputMode="numeric"
                   helperText={WORKER_HOURLY_RATE_HELPER_TEXT}
                   required
-                  min={WORKER_HOURLY_RATE_MIN}
-                  max={WORKER_HOURLY_RATE_MAX}
+                />
+                <SelectField
+                  label="Rate is"
+                  name="rateUnit"
+                  options={WORKER_RATE_UNIT_OPTIONS}
+                  defaultValue={draft.rateUnit || "hour"}
+                  required
                 />
                 <FormField
                   label="Password"

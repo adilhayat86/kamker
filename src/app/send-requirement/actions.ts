@@ -14,6 +14,7 @@ import {
   REQUIREMENT_BROADCAST_AMOUNT_PKR,
   REQUIREMENT_DETAILS_MAX_LENGTH,
 } from "@/lib/requirement-broadcast";
+import { looksLikeJobSeeker } from "@/lib/job-seeker-detection";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { findOrCreateCityId } from "@/lib/taxonomy";
 import { sendAdminWhatsappAlert } from "@/lib/whatsapp";
@@ -41,7 +42,7 @@ async function clearRequirementDraft() {
 }
 
 function redirectToRequirementForm(
-  status: "missing" | "not-configured" | "banned-worker" | "error",
+  status: "missing" | "not-configured" | "banned-worker" | "error" | "job-seeker",
   values: {
     categoryContext?: string;
     subcategoryContext?: string;
@@ -121,6 +122,22 @@ export async function submitRequirement(formData: FormData) {
       errors: errors.join(","),
     });
     redirectToRequirementForm("missing", {
+      categoryContext,
+      subcategoryContext,
+      service: requiredService,
+      city: cityName,
+      area,
+      estimate,
+      source,
+    });
+  }
+
+  if (
+    formData.get("confirmHiring") !== "yes" &&
+    looksLikeJobSeeker(details)
+  ) {
+    await saveRequirementDraft(draft);
+    redirectToRequirementForm("job-seeker", {
       categoryContext,
       subcategoryContext,
       service: requiredService,

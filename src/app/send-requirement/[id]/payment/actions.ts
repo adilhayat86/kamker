@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 
 import { canAutoApproveProof, reviewProofWithAi } from "@/lib/ai-proof-review";
 import { requireRequirementAccess } from "@/lib/ownership";
+import { hasPendingProofReview } from "@/lib/proof-reviews";
 import {
   calculateRequirementBroadcastAmountPkr,
   getRequirementBroadcastRecipientCount,
@@ -272,6 +273,10 @@ export async function verifyRequirementReceipt(formData: FormData) {
 
   if (!payment?.proof_image_url) {
     redirectToPayment(requirementId, "missing-proof");
+  }
+
+  if (await hasPendingProofReview("requirement_broadcast", payment.id)) {
+    redirectToPayment(requirementId, "already-pending");
   }
 
   const recipientCount = await getOrCreateRecipientCount(requirement);

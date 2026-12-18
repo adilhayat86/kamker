@@ -32,7 +32,7 @@ import { markRegistrationConversion } from "@/lib/registration-conversion";
 import { findOrCreateCategoryId, findOrCreateCityId } from "@/lib/taxonomy";
 import {
   parseWorkerAge,
-  parseWorkerHourlyRate,
+  parseWorkerRate,
 } from "@/lib/worker-profile-limits";
 
 function field(formData: FormData, key: string) {
@@ -62,6 +62,7 @@ async function saveProfessionalDraft(input: {
   availabilityTime: string;
   availabilityDays: string;
   expectedRate: string;
+  rateUnit: string;
   errors?: string[];
 }) {
   await saveFormDraft("professional", {
@@ -74,6 +75,7 @@ async function saveProfessionalDraft(input: {
     availabilityTime: input.availabilityTime,
     availabilityDays: input.availabilityDays,
     rate: input.expectedRate,
+    rateUnit: input.rateUnit,
     errors: input.errors?.join(",") ?? "",
   });
 }
@@ -90,7 +92,8 @@ export async function registerProfessional(formData: FormData) {
   const availabilityTime = field(formData, "availabilityTime");
   const availabilityDays = field(formData, "availabilityDays");
   const expectedRateInput = field(formData, "rate");
-  const expectedRate = parseWorkerHourlyRate(expectedRateInput);
+  const rateUnit = field(formData, "rateUnit") || "hour";
+  const expectedRate = parseWorkerRate(expectedRateInput, rateUnit);
   const password = field(formData, "password");
   const source = field(formData, "source") || "unknown";
   const draftInput = {
@@ -103,6 +106,7 @@ export async function registerProfessional(formData: FormData) {
     availabilityTime,
     availabilityDays,
     expectedRate: expectedRateInput,
+    rateUnit,
   };
 
   await trackRegistrationSubmitAttempt(formData, "professional", "/register/professional", {
