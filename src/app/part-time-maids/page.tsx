@@ -6,7 +6,7 @@ import { getSeoLandingPage } from "@/lib/seo-landing-pages";
 const page = getSeoLandingPage("part-time-maids");
 
 export const metadata: Metadata = {
-  title: "Find Part Time Maids in Pakistan",
+  title: "Find Part Time Maids in Pakistan | Kamker",
   description:
     "Find part time maids and domestic help in Pakistan by city. Search profiles and contact workers directly where available.",
   alternates: {

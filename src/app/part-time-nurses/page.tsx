@@ -6,7 +6,7 @@ import { getSeoLandingPage } from "@/lib/seo-landing-pages";
 const page = getSeoLandingPage("part-time-nurses");
 
 export const metadata: Metadata = {
-  title: "Find Part Time Nurses in Pakistan",
+  title: "Find Part Time Nurses in Pakistan | Kamker",
   description:
     "Find part time nurses and healthcare workers in Pakistan by city. Search profiles for home care, caregiving, and related support.",
   alternates: {
